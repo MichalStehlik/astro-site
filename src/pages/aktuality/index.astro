@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { odkaz } from '../../odkaz';
+
+const aktuality = (await getCollection('aktuality', (a) => !a.data.koncept))
+  .sort((a, b) => b.data.datum.getTime() - a.data.datum.getTime());
+---
+<Layout titulek="Aktuality">
+  <h1>Aktuality</h1>
+  <ul>
+    {aktuality.map((a) => (
+      <li>
+        <a href={odkaz(`/aktuality/${a.id}/`)}>{a.data.nadpis}</a>
+        <time datetime={a.data.datum.toISOString()}> – {a.data.datum.toLocaleDateString('cs-CZ')}</time>
+      </li>
+    ))}
+  </ul>
+</Layout>

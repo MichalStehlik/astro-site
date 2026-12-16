@@ -1,0 +1,22 @@
+---
+// Komponenta = znovupoužitelný kus stránky. Část mezi --- běží při buildu (ne v prohlížeči).
+import { odkaz } from '../odkaz';
+const polozky = [
+  { text: 'Úvod', href: odkaz('/') },
+  { text: 'Aktuality', href: odkaz('/aktuality/') },
+  { text: 'O škole', href: odkaz('/o-skole/') },
+];
+---
+<header>
+  <nav>
+    {polozky.map((p) => <a href={p.href}>{p.text}</a>)}
+  </nav>
+</header>
+
+<style>
+  /* Styl v komponentě platí jen pro ni (Astro přidá unikátní třídy). */
+  header { background: var(--barva); padding: 1rem; }
+  nav { max-width: 46rem; margin: 0 auto; display: flex; gap: 1.5rem; }
+  a { color: white; text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+</style>

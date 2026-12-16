@@ -1,0 +1,6 @@
+:root { --barva: #1d4e89; --pozadi: #f6f7f9; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; background: var(--pozadi); color: #222; }
+main { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+a { color: var(--barva); }
+time { color: #666; font-size: .9rem; }

@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import { odkaz } from '../odkaz';
+
+// Načtení obsahu proběhne při buildu. Výsledek je pak natvrdo zapsaný do HTML.
+const vse = await getCollection('aktuality', (a) => !a.data.koncept);
+const nejnovejsi = vse
+  .sort((a, b) => b.data.datum.getTime() - a.data.datum.getTime())
+  .slice(0, 2);
+---
+<Layout titulek="Úvod">
+  <h1>Ukázková škola</h1>
+  <p>Tento web je vygenerován z textových souborů. Žádná databáze, žádný server.</p>
+
+  <h2>Nejnovější aktuality</h2>
+  {nejnovejsi.map((a) => (
+    <article>
+      <h3><a href={odkaz(`/aktuality/${a.id}/`)}>{a.data.nadpis}</a></h3>
+      <time datetime={a.data.datum.toISOString()}>{a.data.datum.toLocaleDateString('cs-CZ')}</time>
+      <p>{a.data.perex}</p>
+    </article>
+  ))}
+</Layout>

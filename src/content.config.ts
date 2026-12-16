@@ -1,0 +1,18 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// Kolekce = typ obsahu. Loader říká, ODKUD se data berou (zde: soubory .md).
+// Schema říká, JAKÝ TVAR mají mít. Když soubor schématu neodpovídá, build selže
+// a řekne vám, který soubor a které pole je špatně.
+const aktuality = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/aktuality' }),
+  schema: z.object({
+    nadpis: z.string(),
+    datum: z.coerce.date(),
+    perex: z.string(),
+    koncept: z.boolean().default(false),
+  }),
+});
+
+export const collections = { aktuality };
