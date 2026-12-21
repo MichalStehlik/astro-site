@@ -31,3 +31,7 @@ Rules:
 ## 2026-12-21 T-2 claude-code
 - `site`/`base` come from `GITHUB_REPOSITORY` in `astro.config.mjs`; locally `/astro-site`. To test another base on Windows: `$env:GITHUB_REPOSITORY='x/y'; npm run build`, then `Remove-Item Env:GITHUB_REPOSITORY`.
 - Stopping `npm run preview` via the background task leaves the child `node ... astro.mjs preview` listening on 4321; check `netstat -ano` and kill that PID.
+
+## 2026-12-21 T-3 claude-code
+- Event name lives in `src/site.config.ts` (`site.eventName`); import it with a relative path, not a duplicate string.
+- `astro dev` HTML carries `data-astro-source-*` attributes; grep for text content, not exact tag markup.

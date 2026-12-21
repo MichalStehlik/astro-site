@@ -19,14 +19,8 @@ Hotovo (2026-12-21): AC-11, D-7. Ve větvi `task/T-2-automaticka-adresa`. `astro
 Stav: [x]
 
 ## T-3
-- nazev: konfiguracni soubor s nazvem akce
-Cíl: Název akce je na jednom místě a změna se projeví na celém webu.
-Splňuje: AC-12
-Závisí na: –
-Riziko: B
-Model: stredni
-Hotovo, když: Nový soubor `src/site.config.ts` exportuje `export const site = { eventName: 'Ukázková akce' }` (jediné pole; komentář nahoře česky říká kolegovi, co tu změnit). `src/layouts/Layout.astro` skládá `<title>` jako `{titulek} – {site.eventName}` místo natvrdo „Ukázková škola“; `src/components/Hlavicka.astro` zobrazí `site.eventName` jako první prvek (odkaz na úvod) a `src/pages/index.astro` ho použije v `<h1>`. Identifikátory nové části anglicky (D-2), existující české názvy (`Hlavicka`, `titulek`, `odkaz`) se nepřejmenovávají (IDEA-004). Ověřeno: `npm run build` projde; `grep -r "Ukázková škola" src dist` nic nenajde; po dočasné změně `eventName` na `Test 123` a novém buildu je `Test 123` v `<title>` každého HTML v `dist` (`grep -L "Test 123" -r dist --include=*.html` nic nevypíše), pak hodnotu vrátit. Kontrola v `npm run dev` na `http://localhost:4321/astro-site/`. Mimo rozsah: barvy, logo, další pole konfigurace.
-Stav: [ ]
+Hotovo (2026-12-21): AC-12. Ve větvi `task/T-3-nazev-akce`. Nový `src/site.config.ts` s jediným polem `eventName` a českým komentářem pro kolegu; `Layout.astro` (`<title>`), `Hlavicka.astro` (první položka menu místo „Úvod“) a `index.astro` (`<h1>`) ho používají. Implementoval `task-executor` (sonnet), diff a kontroly zopakoval hlavní agent. Ověřeno: `npm run build` (5 stránek); `grep -r "Ukázková škola" src dist` nic; s dočasným `eventName: 'Test 123'` vypíše `grep -L "Test 123" -r dist --include=*.html` nic (název je ve všech HTML), hodnota vrácena a znovu sestaveno; `npm run dev`: úvod, výpis a detail aktuality a O škole vrací 200, `<title>` končí „– Ukázková akce“, první položka menu i `<h1>` úvodu ukazují název akce. Neověřeno: vizuální vzhled v prohlížeči (kontrola přes HTTP).
+Stav: [x]
 
 ## T-4
 - nazev: zapati a hero jako samostatne komponenty

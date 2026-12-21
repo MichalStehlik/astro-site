@@ -8,7 +8,7 @@ sem.
 
 ## Fáze
 
-- Fáze: `planovani`
+- Fáze: `realizace`
 - Od: 2026-12-21
 
 Fáze jsou navigace, ne oprávnění ani důkaz splnění:

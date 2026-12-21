@@ -1,8 +1,9 @@
 ---
 // Komponenta = znovupoužitelný kus stránky. Část mezi --- běží při buildu (ne v prohlížeči).
 import { odkaz } from '../odkaz';
+import { site } from '../site.config';
 const polozky = [
-  { text: 'Úvod', href: odkaz('/') },
+  { text: site.eventName, href: odkaz('/') },
   { text: 'Aktuality', href: odkaz('/aktuality/') },
   { text: 'O škole', href: odkaz('/o-skole/') },
 ];
