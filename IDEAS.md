@@ -8,7 +8,7 @@ neodvozují.
 ## IDEA-001
 - Nazev: Agentní infrastruktura z core-app
 - Navrh: Převzít z core-app metodiku, projektové záznamy, vstupní příkazy, skills, log stavů úkolů a pojistky Claude Code a upravit je pro statický Astro web.
-- Stav: rozpracováno
+- Stav: hotovo
 - Vazby: [T-1](TASKS.md#t-1), [D-1](DECISIONS.md#d-1)
 
 ## IDEA-002
@@ -22,3 +22,9 @@ neodvozují.
 - Navrh: `npm run build` nekontroluje typy tak důsledně jako `astro check`; ten ale potřebuje závislosti `@astrojs/check` a `typescript` (třída C).
 - Stav: nový
 - Vazby: –
+
+## IDEA-004
+- Nazev: Převod dnešního kódu na anglické identifikátory
+- Navrh: Podle D-2 přejmenovat české identifikátory a pole frontmatteru (`odkaz`, `nadpis`, `datum`, `perex`, `koncept`, kolekce `aktuality` a jejich adresy?) na anglické najednou v jednom úkolu. Přejmenování polí schématu je třída C; zda se mění i adresy (`/aktuality/`), rozhodne člověk.
+- Stav: nový
+- Vazby: [D-2](DECISIONS.md#d-2)

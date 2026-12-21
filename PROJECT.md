@@ -45,5 +45,5 @@ Odložená otázka neruší svůj blokující dopad. Číslo `Q-N` se nepřiděl
 - Otázka: Zůstává web výukovou ukázkou (české identifikátory a vysvětlující komentáře v kódu jako dnes), nebo má být podkladem skutečného školního webu (anglické identifikátory jako v core-app a pslib-cms)?
 - Blokuje: konvence nového kódu v `CONVENTIONS.md`; zatím platí dnešní stav (česky).
 - Rozhodne: Michal Stehlík
-- Stav: otevřeno
-- Výsledek: –
+- Stav: vyřešeno
+- Výsledek: [D-2](DECISIONS.md#d-2)

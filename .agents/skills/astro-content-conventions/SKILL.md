@@ -5,7 +5,7 @@ description: "Use when adding or changing a content collection, a Markdown conte
 
 # Astro content conventions
 
-Rules that the build does not always catch. Czech identifiers and teaching comments are the house style (see `CONVENTIONS.md`).
+Rules that the build does not always catch. New identifiers and frontmatter fields are English (D-2); existing Czech ones stay until IDEA-004 converts them in one task.
 
 ## Collections
 

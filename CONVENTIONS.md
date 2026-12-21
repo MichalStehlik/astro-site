@@ -36,10 +36,14 @@ Třídy A–D a postup pro ně jsou v `AGENTS.md`, sekce „Risk class“ a
 
 ## Obecná pravidla
 
-- Web je zároveň **výuková ukázka**: kód má české identifikátory
-  (`odkaz`, `nadpis`, `polozky`) a komentáře, které vysvětlují princip Astra
-  studentovi (co je kolekce, proč `getStaticPaths`). Nový kód drží stejný
-  styl. Zda to platí trvale, je otevřená otázka `Q-1` v `PROJECT.md`.
+- Identifikátory v kódu (proměnné, funkce, komponenty, soubory, pole
+  frontmatteru) jsou anglicky (D-2). Dnešní kód je ještě česky (`odkaz`,
+  `nadpis`, `perex`); převádí se celý v jednom úkolu (IDEA-004), ne
+  po kouscích - do té doby se v existující kolekci drží její pole.
+- Komentáře jen tam, kde kód sám nevysvětlí *proč*. Výklad principů Astra
+  pro kolegy patří do dokumentace, ne do kódu.
+- Věci specifické pro jednu akci (název webu, barvy, adresa) patří do
+  konfigurace, ne natvrdo do komponent - web je základ pro další akce (D-2).
 - Uživatelský text je česky a píše se přímo do stránek a obsahu (web je
   jednojazyčný, žádný slovník).
 - Žádná databáze, žádné API, žádný kód běžící na serveru. Co se dá spočítat
@@ -68,8 +72,8 @@ scripts/                 skripty agentní infrastruktury (převzaté z core-app)
 - Název souboru je adresa: malá písmena bez diakritiky, slova spojená
   pomlčkou (`den-otevrenych-dveri.md`). Přejmenování zveřejněného souboru
   mění adresu (třída C).
-- Frontmatter musí odpovídat schématu v `src/content.config.ts`; pole se
-  jmenují česky jako ostatní identifikátory (`nadpis`, `datum`, `perex`).
+- Frontmatter musí odpovídat schématu v `src/content.config.ts`; nová pole
+  se jmenují anglicky (D-2).
 - Datum ve tvaru `RRRR-MM-DD`.
 - Nehotový záznam má `koncept: true` — build ho do webu nedá.
 - Obrázky: alternativní text vždy vyplněný.

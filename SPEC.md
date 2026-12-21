@@ -12,6 +12,15 @@ GitHubu. Obsahově má vycházet z projektu `pslib-cms` (Strapi + Next.js +
 PostgreSQL), jen bez databáze, a tedy jednodušší. Agentní infrastruktura
 je převzatá z `core-app`. (Zadání člověka, 2026-12-21.)
 
+Účely projektu (člověk, 2026-12-21):
+
+1. Celou technologii si vyzkoušet, poznat a naučit se ji.
+2. Získat obecný základ pro tvorbu malých jednorázových školních webů na
+   speciální akce - výročí a podobně.
+3. Udělat web, který kolegům a studentům ukáže, že to je možné.
+
+Jde o skutečný web, ne jen výukovou ukázku (D-2).
+
 ## 2. Uživatelé a scénáře
 
 Pozorovaný stav:
