@@ -61,7 +61,7 @@ src/
 ├── layouts/             kostra stránky (Layout.astro: <head>, hlavička, <main>)
 ├── components/          znovupoužitelné kusy stránky (.astro)
 ├── styles/global.css    globální proměnné a základní styl
-└── odkaz.ts             odkaz s ohledem na base (/astro-site)
+└── odkaz.ts             odkaz s ohledem na base (odvozený z názvu repozitáře)
 public/                  soubory kopírované beze změny (obrázky, PDF)
 dev_notes/               metodika a podklady (mapa obsahu pslib-cms)
 scripts/                 skripty agentní infrastruktury (převzaté z core-app)
@@ -80,7 +80,10 @@ scripts/                 skripty agentní infrastruktury (převzaté z core-app)
 
 ## Odkazy
 
-Web běží v podsložce (`base: '/astro-site'`). Interní odkaz se proto vždy
+Web běží v podsložce pojmenované podle repozitáře: `astro.config.mjs` odvodí
+`site` a `base` z proměnné `GITHUB_REPOSITORY`, kterou nastavuje GitHub
+Actions (D-7); lokálně, bez proměnné, je `base` `/astro-site`. Kopie ze
+šablony tak dostane vlastní adresu bez úprav. Interní odkaz se proto vždy
 skládá přes `odkaz('/cesta/')` ze `src/odkaz.ts`, nikdy natvrdo
 `href="/cesta/"` — lokálně by fungoval, po nasazení ne. Adresy končí
 lomítkem.
@@ -127,7 +130,7 @@ z.coerce.date()                     // datum z frontmatteru
 
 Nepoužívej:
 ```
-href="/aktuality/"                  // rozbije se pod base /astro-site
+href="/aktuality/"                  // rozbije se pod base (např. /astro-site)
 fetch('https://...') při buildu      // obsah patří do repozitáře
 <script> pro věc, která jde spočítat při buildu
 ```

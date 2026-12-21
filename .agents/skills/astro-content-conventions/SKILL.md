@@ -23,7 +23,7 @@ Rules that the build does not always catch. New identifiers and frontmatter fiel
 
 ## Links and assets
 
-- The site is served under `base` `/astro-site` (`astro.config.mjs`). Every internal `href`/`src` goes through `odkaz()` from `src/odkaz.ts`. Markdown links inside content files are not rewritten by Astro: use relative links between content or note it in the task.
+- The site is served under a `base` path: `astro.config.mjs` derives `site` and `base` from `GITHUB_REPOSITORY` in GitHub Actions (D-7), so a template copy gets its own path; locally it is `/astro-site`. Never hardcode the base. Every internal `href`/`src` goes through `odkaz()` from `src/odkaz.ts`. Markdown links inside content files are not rewritten by Astro: use relative links between content or note it in the task.
 - Files in `public/` are served from the base too: `odkaz('/soubory/x.pdf')`.
 
 ## Verify
