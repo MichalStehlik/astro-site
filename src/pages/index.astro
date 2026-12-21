@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 import { odkaz } from '../odkaz';
-import { site } from '../site.config';
+import Hero from '../components/Hero.astro';
 
 // Načtení obsahu proběhne při buildu. Výsledek je pak natvrdo zapsaný do HTML.
 const vse = await getCollection('aktuality', (a) => !a.data.koncept);
@@ -11,7 +11,7 @@ const nejnovejsi = vse
   .slice(0, 2);
 ---
 <Layout titulek="Úvod">
-  <h1>{site.eventName}</h1>
+  <Hero slot="hero" subtitle="Ukázkový web akce vytvořený ze šablony." buttonLabel="Aktuality" buttonHref="/aktuality/" />
   <p>Tento web je vygenerován z textových souborů. Žádná databáze, žádný server.</p>
 
   <h2>Nejnovější aktuality</h2>

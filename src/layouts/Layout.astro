@@ -1,6 +1,7 @@
 ---
 // Layout = společná kostra všech stránek. <slot /> je místo, kam se vloží obsah konkrétní stránky.
 import Hlavicka from '../components/Hlavicka.astro';
+import Footer from '../components/Footer.astro';
 import { site } from '../site.config';
 import '../styles/global.css';
 
@@ -18,8 +19,10 @@ const { titulek } = Astro.props;
   </head>
   <body>
     <Hlavicka />
+    <slot name="hero" />
     <main>
       <slot />
     </main>
+    <Footer />
   </body>
 </html>
