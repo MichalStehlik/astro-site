@@ -3,11 +3,16 @@
   "type": "module",
   "private": true,
   "version": "0.0.1",
-  "engines": { "node": ">=22.23.4" },
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "agent:skills:sync": "node scripts/sync-agent-skills.mjs --sync",
+    "agent:skills:check": "node scripts/sync-agent-skills.mjs --check",
+    "agent:context": "node scripts/context-budget.mjs"
   },
   "dependencies": {
     "astro": "^7.5.2"
