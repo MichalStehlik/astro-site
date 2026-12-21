@@ -1,6 +1,7 @@
 ---
 // Layout = společná kostra všech stránek. <slot /> je místo, kam se vloží obsah konkrétní stránky.
 import Hlavicka from '../components/Hlavicka.astro';
+import { site } from '../site.config';
 import '../styles/global.css';
 
 interface Props {
@@ -13,7 +14,7 @@ const { titulek } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>{titulek} – Ukázková škola</title>
+    <title>{titulek} – {site.eventName}</title>
   </head>
   <body>
     <Hlavicka />
