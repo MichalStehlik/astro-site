@@ -1,0 +1,28 @@
+---
+// Hero (úvodní banner): podtitulek a tlačítko se nastavují na stránce, vzhled upravíš v HTML a stylu zde.
+import { odkaz } from '../odkaz';
+import { site } from '../site.config';
+
+interface Props {
+  subtitle?: string;
+  buttonLabel?: string;
+  buttonHref?: string;
+}
+const { subtitle, buttonLabel, buttonHref } = Astro.props;
+---
+<section class="hero">
+  <div class="hero-inner">
+    <h1>{site.eventName}</h1>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
+    {buttonLabel && buttonHref && <a class="button" href={odkaz(buttonHref)}>{buttonLabel}</a>}
+  </div>
+</section>
+
+<style>
+  .hero { background: var(--hero-pozadi); color: white; padding: 4rem 1rem; width: 100%; }
+  .hero-inner { max-width: 46rem; margin: 0 auto; }
+  h1 { margin: 0 0 .5rem; overflow-wrap: anywhere; }
+  .subtitle { margin: 0 0 1.5rem; font-size: 1.15rem; }
+  .button { display: inline-block; background: white; color: var(--barva); padding: .6rem 1.2rem; border-radius: .3rem; font-weight: 600; text-decoration: none; }
+  .button:hover { text-decoration: underline; }
+</style>

@@ -1,0 +1,14 @@
+---
+// Zápatí: text (např. název školy) upravíš v HTML níže; název akce a rok se doplní samy.
+import { site } from '../site.config';
+const year = new Date().getFullYear();
+---
+<footer>
+  <p>SPŠSE a VOŠ Liberec</p>
+  <p>{site.eventName} &copy; {year}</p>
+</footer>
+
+<style>
+  footer { background: var(--barva); color: white; padding: 1.5rem 1rem; text-align: center; }
+  p { max-width: 46rem; margin: 0 auto; overflow-wrap: anywhere; }
+</style>
