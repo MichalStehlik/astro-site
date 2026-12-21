@@ -1,0 +1,24 @@
+# Nápady (IDEAS)
+
+Nápady si ponechávají neměnná ID i po převedení na úkol, aby šlo dohledat,
+proč práce vznikla. Každý záznam má právě čtyři pole: `Nazev`, `Navrh`,
+`Stav` a `Vazby`. Rozsah implementace ani souhlas člověka se z nápadu
+neodvozují.
+
+## IDEA-001
+- Nazev: Agentní infrastruktura z core-app
+- Navrh: Převzít z core-app metodiku, projektové záznamy, vstupní příkazy, skills, log stavů úkolů a pojistky Claude Code a upravit je pro statický Astro web.
+- Stav: rozpracováno
+- Vazby: [T-1](TASKS.md#t-1), [D-1](DECISIONS.md#d-1)
+
+## IDEA-002
+- Nazev: Automatické testy skriptů agentní infrastruktury
+- Navrh: core-app má na skripty `scripts/*.mjs` testy ve Vitestu. Tady zatím nejsou, protože Vitest je nová závislost (třída C). Zvážit testy přes vestavěný `node --test` bez závislosti.
+- Stav: nový
+- Vazby: –
+
+## IDEA-003
+- Nazev: Typová kontrola `astro check`
+- Navrh: `npm run build` nekontroluje typy tak důsledně jako `astro check`; ten ale potřebuje závislosti `@astrojs/check` a `typescript` (třída C).
+- Stav: nový
+- Vazby: –

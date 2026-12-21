@@ -1,0 +1,33 @@
+---
+name: astro-content-conventions
+description: "Use when adding or changing a content collection, a Markdown content file, a page generated from content, or any internal link in this Astro site."
+---
+
+# Astro content conventions
+
+Rules that the build does not always catch. Czech identifiers and teaching comments are the house style (see `CONVENTIONS.md`).
+
+## Collections
+
+- A collection is defined in `src/content.config.ts`: `defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/<name>' }), schema: z.object({...}) })` and exported in `collections`.
+- Import `z` from `astro/zod` (as the existing file does), `glob` from `astro/loaders`.
+- Dates: `z.coerce.date()`. Drafts: `koncept: z.boolean().default(false)` and filter `(x) => !x.data.koncept` in **every** `getCollection` call that feeds a page, including `getStaticPaths`; otherwise a draft gets its own URL.
+- A new optional field is class B; a new required field, a rename or a type change breaks existing files and is class C - update all content files in the same task.
+- Relations between collections: `reference('<collection>')` in the schema, resolved with `getEntry`.
+
+## Pages from content
+
+- Listing: `src/pages/<collection>/index.astro`; detail: `src/pages/<collection>/[id].astro` with `getStaticPaths` returning `{ params: { id: entry.id }, props: { entry } }` and `const { Content } = await render(entry)`.
+- `entry.id` is the file name without extension; it is the URL. Do not derive URLs from the title.
+- Sort in code (`b.data.datum.getTime() - a.data.datum.getTime()`); `getCollection` order is not guaranteed.
+
+## Links and assets
+
+- The site is served under `base` `/astro-site` (`astro.config.mjs`). Every internal `href`/`src` goes through `odkaz()` from `src/odkaz.ts`. Markdown links inside content files are not rewritten by Astro: use relative links between content or note it in the task.
+- Files in `public/` are served from the base too: `odkaz('/soubory/x.pdf')`.
+
+## Verify
+
+1. `npm run build` - fails on a schema mismatch with the file and field.
+2. `npm run preview` (or `npm run dev`) and open `http://localhost:4321/astro-site/`; click the new links. A link that works only without the base is the most common bug.
+3. A draft (`koncept: true`) must not appear in any listing nor in `dist/`.
