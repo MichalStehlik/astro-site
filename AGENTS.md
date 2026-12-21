@@ -41,7 +41,8 @@ npm run preview                # serve dist/ locally
 2. After every non-trivial change run `npm run build` - not only at the end of the task.
 3. **A green build does not mean done.** For a page change verify it in a running browser
    (`npm run dev` or `npm run preview`), including links, because the site lives under the
-   `base` path `/astro-site/`.
+   `base` path (`/astro-site/` locally; derived from the repository name in GitHub Actions,
+   D-7).
 4. When finished, clean up the dev server and temporary scripts/files (`taskkill` the PID,
    delete scratch files) - leave no running processes or temporary code behind.
 

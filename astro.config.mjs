@@ -1,9 +1,25 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// site + base: adresa, na které web poběží na GitHub Pages.
-// Při přechodu na vlastní doménu se změní jen tyto dva řádky.
+// site + base are derived from the repository name (D-7), so a copy created
+// with "Use this template" gets its own GitHub Pages address without edits.
+// GitHub Actions always sets GITHUB_REPOSITORY ("owner/repo"); locally it is
+// missing and the site keeps running under /astro-site.
+const repository = process.env.GITHUB_REPOSITORY;
+const [owner, repo] = repository?.split('/') ?? [];
+
+const site = owner
+  ? `https://${owner.toLowerCase()}.github.io`
+  : 'https://michalstehlik.github.io';
+
+// The repository "<owner>.github.io" is served from the domain root.
+const base = !repo
+  ? '/astro-site'
+  : repo.toLowerCase() === `${owner.toLowerCase()}.github.io`
+    ? '/'
+    : `/${repo}`;
+
 export default defineConfig({
-  site: 'https://michalstehlik.github.io',
-  base: '/astro-site',
+  site,
+  base,
 });
