@@ -30,7 +30,7 @@ Závisí na: T-3
 Riziko: B
 Model: stredni
 Hotovo, když: Menu zůstává v `src/components/Hlavicka.astro` (nepřejmenovává se, IDEA-004). Nové `src/components/Footer.astro` (název školy SPŠSE a VOŠ Liberec, `site.eventName`, rok z `new Date().getFullYear()`; žádné osobní údaje ani vymyšlené kontakty) je vložené v `src/layouts/Layout.astro` pod `<main>`. Nové `src/components/Hero.astro` (nadpis `site.eventName`, podtitul a volitelné tlačítko jako props, pozadí z CSS proměnné v `src/styles/global.css`) je použité jen v `src/pages/index.astro` místo dnešního `<h1>`. Styl každé komponenty v jejím `<style>`, interní odkazy přes `odkaz()`. Každý ze tří souborů má nahoře jednu větu komentáře, co v něm kolega mění. Ověřeno: `npm run build`; v `npm run dev` má každá stránka hlavičku i zápatí, hero jen úvod, odkazy fungují pod `/astro-site/`, stránka je použitelná na šířce 375 px. Mimo rozsah: obrázek v hero (T-8), změna obsahu stránek.
-Stav: [ ]
+Stav: [~]
 
 ## T-5
 - nazev: mdx a kolekce stranek
