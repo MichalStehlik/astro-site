@@ -8,7 +8,7 @@ sem.
 
 ## Fáze
 
-- Fáze: `priprava`
+- Fáze: `planovani`
 - Od: 2026-12-21
 
 Fáze jsou navigace, ne oprávnění ani důkaz splnění:
@@ -24,7 +24,7 @@ Fáze jsou navigace, ne oprávnění ani důkaz splnění:
 
 ## Aktivní přírůstek
 
-Žádný.
+Přírůstek 1 - šablona webu akce: AC-6 až AC-15 (rozsah schválen v [D-3](DECISIONS.md#d-3)). Technická rozhodnutí D-4 až D-7, úkoly T-2 až T-9.
 
 ## Otevřené otázky
 
@@ -47,3 +47,17 @@ Odložená otázka neruší svůj blokující dopad. Číslo `Q-N` se nepřiděl
 - Rozhodne: Michal Stehlík
 - Stav: vyřešeno
 - Výsledek: [D-2](DECISIONS.md#d-2)
+
+### Q-2
+- Otázka: Požadované typy obsahu jsou stránka, obrázek a galerie; web ale dnes má kolekci aktualit (výpis, detail, dvě nejnovější na úvodu). Zůstávají aktuality v šabloně, nebo se odstraní?
+- Blokuje: rozsah prvního přírůstku (úvodní stránka, kolekce `aktuality`); odstranění obsahu je třída D.
+- Rozhodne: Michal Stehlík
+- Stav: vyřešeno
+- Výsledek: aktuality zůstávají jako novinky k akci (SPEC.md, sekce 3).
+
+### Q-3
+- Otázka: Repozitář založený přes „Use this template“ bude mít jiný název, a tedy jinou adresu na GitHub Pages; dnes je `base` `/astro-site` natvrdo v `astro.config.mjs`. Má nový web fungovat bez zásahu do kódu (jen nastavení, nebo úplně samo), a co přesně musí kolega nastavit (název akce, barvy, logo…)?
+- Blokuje: kritéria pro konfiguraci šablony; případná změna `site`/`base` je třída C.
+- Rozhodne: Michal Stehlík
+- Stav: vyřešeno
+- Výsledek: SPEC.md, sekce 4 „Cílový stav“ (adresa sama, název akce v jednom konfiguračním souboru); kritéria AC-N doplní discovery.

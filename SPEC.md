@@ -21,6 +21,10 @@ je převzatá z `core-app`. (Zadání člověka, 2026-12-21.)
 
 Jde o skutečný web, ne jen výukovou ukázku (D-2).
 
+Cíl (discovery, člověk, 2026-12-21): výsledkem je **šablona bez konkrétní
+akce** s vymyšleným obsahem, určená kolegům, kteří z ní vytvoří web pro
+svou akci.
+
 ## 2. Uživatelé a scénáře
 
 Pozorovaný stav:
@@ -34,17 +38,52 @@ Pozorovaný stav:
 
 Kdo jsou čtenáři a redaktoři cílového webu, je otázka pro discovery.
 
+Cílový stav (discovery, člověk, 2026-12-21):
+
+3. **Kolega (tvůrce webu akce)** si z šablony založí vlastní repozitář
+   tlačítkem „Use this template“ na GitHubu.
+4. **Kolega** upravuje obsah ve webovém editoru GitHubu (bez lokální
+   instalace).
+
 ## 3. Data (hlavní entity)
 
 | Kolekce | Pole | Popis |
 |---|---|---|
 | `aktuality` | `nadpis`, `datum`, `perex`, `koncept` | Zprávy školy, schéma v `src/content.config.ts`. |
 
+Požadované typy obsahu (discovery, člověk, 2026-12-21):
+
+| Typ | Co obsahuje |
+|---|---|
+| Stránka | Text, video z YouTube, obrázek, galerie, odkaz na stažení souboru. |
+| Obrázek | Samostatný typ obsahu; použije se ve stránce. Pole zatím neurčena. |
+| Galerie | Sada obrázků; návštěvník ji prochází jako v lightboxu. |
+| Aktualita | Novinka k akci; dnešní kolekce `aktuality` zůstává (Q-2). |
+
+Pořadí a kombinace prvků uvnitř stránky, ani pole jednotlivých typů zatím
+nejsou určeny.
+
+Prvky rozvržení (člověk, 2026-12-21): horní menu, zápatí, hero „a
+podobně“. Kolega umí HTML a upravuje je přímo ve zdrojových souborech;
+konfigurační soubor pro rozvržení by byl nutně neflexibilní. Konfigurace
+tedy drží jen název akce (sekce 4).
+
+Omezení (člověk, 2026-12-21): pro procházení galerie (lightbox) použít už
+hotové řešení, ne psát vlastní od nuly. Výběr konkrétní knihovny je
+technické rozhodnutí pro `/plan-increment` (nová závislost = třída C).
+
 ## 4. Pravidla a chybové stavy
 
 - Záznam s `koncept: true` se nezobrazí ve výpisu ani nedostane vlastní adresu.
 - Soubor, který neodpovídá schématu kolekce, shodí build s názvem souboru a pole.
 - Interní odkazy počítají s `base` `/astro-site` (`src/odkaz.ts`).
+
+Cílový stav (discovery, člověk, 2026-12-21):
+
+- Web založený ze šablony získá správnou adresu na GitHub Pages **sám**
+  (podle názvu repozitáře), bez úpravy kódu nebo konfigurace.
+- **Název akce** se nastavuje v jednom konfiguračním souboru. Jiné
+  nastavitelné údaje (barvy, logo…) člověk nezmínil.
 
 ## 5. Akceptační kritéria (na úrovni celku)
 
@@ -55,6 +94,19 @@ Agentní infrastruktura (T-1):
 - [ ] AC-3: Skills mají kanonický zdroj v `.agents/skills` a zrcadlo v `.claude/skills`, které `npm run agent:skills:check` uzná.
 - [ ] AC-4: V Claude Code je zakázán commit do `main` (hook `scripts/guard-main-branch.mjs`) a push, merge a přepis historie vyžadují potvrzení (`.claude/settings.json`).
 - [ ] AC-5: Úprava stavu úkolu v `TASKS.md` zapíše řádek do `LOGS.md`.
+
+Šablona webu akce (z discovery 2026-12-21, rozsah přírůstku 1 schválen v D-3):
+
+- [ ] AC-6: Stránka je soubor Markdownu v repozitáři, má vlastní adresu a kolega ji vytvoří i upraví ve webovém editoru GitHubu; soubor, který neodpovídá schématu, shodí build.
+- [ ] AC-7: Do stránky lze vložit text, video z YouTube, obrázek, galerii a odkaz na stažení souboru.
+- [ ] AC-8: Obrázek je samostatný typ obsahu, který lze použít ve stránce.
+- [ ] AC-9: Galerie je sada obrázků; návštěvník ji prochází jako v lightboxu, který zajišťuje hotové řešení (ne vlastní implementace).
+- [ ] AC-10: Aktuality zůstávají jako novinky k akci (výpis a detail; `koncept: true` se nezveřejní).
+- [ ] AC-11: Repozitář založený tlačítkem „Use this template“ se po nasazení na GitHub Pages zobrazí s funkčními interními odkazy bez úpravy kódu nebo konfigurace.
+- [ ] AC-12: Název akce se mění v jednom konfiguračním souboru a změna se projeví na celém webu.
+- [ ] AC-13: Horní menu, zápatí a hero jsou samostatné zdrojové soubory, které kolega se znalostí HTML upraví bez zásahu jinam.
+- [ ] AC-14: Šablona obsahuje vymyšlený ukázkový obsah, který předvede každý typ obsahu a každý prvek stránky z AC-7.
+- [ ] AC-15: `README.md` popisuje kolegovi postup od „Use this template“ přes zapnutí GitHub Pages po úpravu obsahu, názvu akce a rozvržení. (návrh agenta, schváleno v D-3)
 
 ## 6. Mimo rozsah
 
