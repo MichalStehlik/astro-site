@@ -26,7 +26,7 @@ Závisí na: –
 Riziko: B
 Model: stredni
 Hotovo, když: Nový soubor `src/site.config.ts` exportuje `export const site = { eventName: 'Ukázková akce' }` (jediné pole; komentář nahoře česky říká kolegovi, co tu změnit). `src/layouts/Layout.astro` skládá `<title>` jako `{titulek} – {site.eventName}` místo natvrdo „Ukázková škola“; `src/components/Hlavicka.astro` zobrazí `site.eventName` jako první prvek (odkaz na úvod) a `src/pages/index.astro` ho použije v `<h1>`. Identifikátory nové části anglicky (D-2), existující české názvy (`Hlavicka`, `titulek`, `odkaz`) se nepřejmenovávají (IDEA-004). Ověřeno: `npm run build` projde; `grep -r "Ukázková škola" src dist` nic nenajde; po dočasné změně `eventName` na `Test 123` a novém buildu je `Test 123` v `<title>` každého HTML v `dist` (`grep -L "Test 123" -r dist --include=*.html` nic nevypíše), pak hodnotu vrátit. Kontrola v `npm run dev` na `http://localhost:4321/astro-site/`. Mimo rozsah: barvy, logo, další pole konfigurace.
-Stav: [ ]
+Stav: [~]
 
 ## T-4
 - nazev: zapati a hero jako samostatne komponenty
