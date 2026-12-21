@@ -23,14 +23,8 @@ Hotovo (2026-12-21): AC-12. Ve větvi `task/T-3-nazev-akce`. Nový `src/site.con
 Stav: [x]
 
 ## T-4
-- nazev: zapati a hero jako samostatne komponenty
-Cíl: Horní menu, zápatí a hero jsou samostatné zdrojové soubory, které kolega upraví v HTML bez zásahu jinam.
-Splňuje: AC-13
-Závisí na: T-3
-Riziko: B
-Model: stredni
-Hotovo, když: Menu zůstává v `src/components/Hlavicka.astro` (nepřejmenovává se, IDEA-004). Nové `src/components/Footer.astro` (název školy SPŠSE a VOŠ Liberec, `site.eventName`, rok z `new Date().getFullYear()`; žádné osobní údaje ani vymyšlené kontakty) je vložené v `src/layouts/Layout.astro` pod `<main>`. Nové `src/components/Hero.astro` (nadpis `site.eventName`, podtitul a volitelné tlačítko jako props, pozadí z CSS proměnné v `src/styles/global.css`) je použité jen v `src/pages/index.astro` místo dnešního `<h1>`. Styl každé komponenty v jejím `<style>`, interní odkazy přes `odkaz()`. Každý ze tří souborů má nahoře jednu větu komentáře, co v něm kolega mění. Ověřeno: `npm run build`; v `npm run dev` má každá stránka hlavičku i zápatí, hero jen úvod, odkazy fungují pod `/astro-site/`, stránka je použitelná na šířce 375 px. Mimo rozsah: obrázek v hero (T-8), změna obsahu stránek.
-Stav: [~]
+Hotovo (2026-12-21): AC-13. Ve větvi `task/T-4-zapati-hero`. Menu zůstává v `Hlavicka.astro` (nový komentář pro kolegu); nové `src/components/Footer.astro` (název školy, `site.eventName`, rok) v `Layout.astro` pod `<main>`; nové `src/components/Hero.astro` (props `subtitle`, `buttonLabel`, `buttonHref`, pozadí z `--hero-pozadi` v `global.css`) jen na úvodu přes pojmenovaný slot `hero` v `Layout.astro` (hero je přes celou šířku, `<main>` má max. šířku). Implementoval `task-executor` (sonnet); hlavní agent opravil nepravdivý komentář v `Footer.astro` a zopakoval kontroly. Ověřeno: `npm run build` (5 stránek); `<footer>` právě jednou ve všech 5 HTML; `class="hero` jen v `dist/index.html`; odkazy na úvodu jen `/astro-site/...`; `npm run dev`: všech 8 interních odkazů z úvodu a O škole vrací 200; headless Edge přes DevTools s emulací šířky 375 px: na úvodu, výpisu, detailu aktuality a O škole `scrollWidth` = 375 (bez vodorovného přetečení), zápatí na všech, hero jen na úvodu; snímky 375 a 1280 px prohlédnuty. Neověřeno: skutečný mobilní prohlížeč; drobnost - obsah hero a menu začíná o 1rem vlevo oproti textu v `<main>` (zarovnání, mimo rozsah).
+Stav: [x]
 
 ## T-5
 - nazev: mdx a kolekce stranek

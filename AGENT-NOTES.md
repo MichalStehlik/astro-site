@@ -35,3 +35,8 @@ Rules:
 ## 2026-12-21 T-3 claude-code
 - Event name lives in `src/site.config.ts` (`site.eventName`); import it with a relative path, not a duplicate string.
 - `astro dev` HTML carries `data-astro-source-*` attributes; grep for text content, not exact tag markup.
+
+## 2026-12-21 T-4 claude-code
+- Full-width blocks go into `<slot name="hero" />` in `Layout.astro` (before `<main>`, which has max-width 46rem).
+- Headless Edge `--window-size=375,...` does not give a 375 px layout viewport (screenshot is clipped); use CDP `Emulation.setDeviceMetricsOverride` and compare `document.documentElement.scrollWidth`.
+- Headless Edge with a `--user-data-dir` in the scratchpad leaves processes that lock the profile; `proc.kill()` on the spawned launcher does not stop them.
