@@ -6,3 +6,13 @@ This is an audit trail of observed task status changes, not approval or evidence
 | Time (UTC) | Task | Previous | Current | Detected by |
 | --- | --- | --- | --- | --- |
 | 2026-12-21T20:27:31.450Z | T-1 | new | in-progress | manual |
+| 2026-12-21T21:47:07.477Z | T-2 | new | ready | claude-code |
+| 2026-12-21T21:47:07.477Z | T-3 | new | ready | claude-code |
+| 2026-12-21T21:47:07.477Z | T-4 | new | ready | claude-code |
+| 2026-12-21T21:47:07.477Z | T-5 | new | ready | claude-code |
+| 2026-12-21T21:47:07.477Z | T-6 | new | ready | claude-code |
+| 2026-12-21T21:47:07.477Z | T-7 | new | ready | claude-code |
+| 2026-12-21T21:47:07.477Z | T-8 | new | ready | claude-code |
+| 2026-12-21T21:47:07.477Z | T-9 | new | ready | claude-code |
+| 2026-12-21T21:58:01.775Z | T-2 | ready | in-progress | claude-code |
+| 2026-12-21T22:00:42.702Z | T-2 | ready | done | claude-code |

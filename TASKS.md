@@ -15,14 +15,8 @@ Hotovo (2026-12-21): IDEA-001, AC-1–AC-5, D-1. Ve větvi `task/T-1-agentni-inf
 Stav: [~] akceptace
 
 ## T-2
-- nazev: automaticka adresa webu z nazvu repozitare
-Cíl: Web sestavený v GitHub Actions má `site` a `base` odvozené z názvu repozitáře, takže kopie ze šablony má funkční odkazy bez úprav; lokálně dál běží na `/astro-site/`.
-Splňuje: AC-11
-Závisí na: –
-Riziko: C
-Model: silny
-Hotovo, když: `astro.config.mjs` podle D-7 čte `process.env.GITHUB_REPOSITORY` (`vlastnik/repo`): `site` = `https://<vlastnik malými písmeny>.github.io`, `base` = `/<repo>`, pro repozitář `<vlastnik>.github.io` `base` `/`; bez proměnné `https://michalstehlik.github.io` a `/astro-site`. `src/odkaz.ts` se nemění. `.github/workflows/deploy.yml` se nemění (jinak třída D). Ověřeno v PowerShellu: (1) `npm run build` bez proměnné → `dist/index.html` obsahuje `href="/astro-site/aktuality/"`; (2) `$env:GITHUB_REPOSITORY='nekdo/akce-2027'; npm run build` → `href="/akce-2027/aktuality/"` a žádné `/astro-site/` v `dist`; (3) `$env:GITHUB_REPOSITORY='nekdo/nekdo.github.io'; npm run build` → `href="/aktuality/"`; po každém běhu proměnnou odstranit. `CONVENTIONS.md` (sekce Odkazy, Struktura) a skill `.agents/skills/astro-content-conventions` popisují odvozený `base` místo pevného `/astro-site`; `npm run agent:skills:sync` a `npm run agent:skills:check` projdou. `npm run preview` - úvod, aktuality a detail fungují pod `/astro-site/`. Mimo rozsah: vlastní doména.
-Stav: [ ]
+Hotovo (2026-12-21): AC-11, D-7. Ve větvi `task/T-2-automaticka-adresa`. `astro.config.mjs` odvozuje `site` a `base` z `GITHUB_REPOSITORY` (repozitář `<vlastnik>.github.io` → `/`, bez proměnné `/astro-site`); `odkaz.ts` a `deploy.yml` beze změny; `CONVENTIONS.md`, `AGENTS.md` a skill `astro-content-conventions` popisují odvozený `base`. Ověřeno: `npm run build` bez proměnné → `href="/astro-site/aktuality/"`; s `GITHUB_REPOSITORY=nekdo/akce-2027` → `href="/akce-2027/aktuality/"` a 0 souborů v `dist` s `/astro-site/`; s `nekdo/nekdo.github.io` → `href="/aktuality/"`; vždy 5 stránek. `npm run agent:skills:sync` + `agent:skills:check` (exit 0). `npm run preview`: úvod, výpis, detail aktuality a O škole vrací 200, všech 5 odkazů z úvodu vrací 200 (ověřeno přes HTTP, ne vizuálně v prohlížeči). Neověřeno: skutečný build v GitHub Actions a nasazení repozitáře založeného ze šablony na GitHub Pages (dělá člověk); vlastní doména mimo rozsah.
+Stav: [x]
 
 ## T-3
 - nazev: konfiguracni soubor s nazvem akce

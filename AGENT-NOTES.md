@@ -27,3 +27,7 @@ Rules:
 - Infra copied from core-app; scripts unchanged except records.mjs approval exceptions set to 0.
 - Task fields in TASKS.md are bare lines (`Riziko: C`), only `- nazev:` is a bullet; records check rejects other forms.
 - No vitest/tsc/lint here: the check is `npm run build`.
+
+## 2026-12-21 T-2 claude-code
+- `site`/`base` come from `GITHUB_REPOSITORY` in `astro.config.mjs`; locally `/astro-site`. To test another base on Windows: `$env:GITHUB_REPOSITORY='x/y'; npm run build`, then `Remove-Item Env:GITHUB_REPOSITORY`.
+- Stopping `npm run preview` via the background task leaves the child `node ... astro.mjs preview` listening on 4321; check `netstat -ano` and kill that PID.
