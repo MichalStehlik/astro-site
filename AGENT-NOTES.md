@@ -40,3 +40,9 @@ Rules:
 - Full-width blocks go into `<slot name="hero" />` in `Layout.astro` (before `<main>`, which has max-width 46rem).
 - Headless Edge `--window-size=375,...` does not give a 375 px layout viewport (screenshot is clipped); use CDP `Emulation.setDeviceMetricsOverride` and compare `document.documentElement.scrollWidth`.
 - Headless Edge with a `--user-data-dir` in the scratchpad leaves processes that lock the profile; `proc.kill()` on the spawned launcher does not stop them.
+
+## 2026-12-22 T-5 claude-code
+- MDX tags resolve from `<Content components={...} />` without imports in the .mdx file; an unknown tag fails the build ("Expected component `X` to be defined").
+- `[id].astro` derives taken top-level names via `import.meta.glob('./**/*.astro')`, so new static routes are protected automatically.
+- `git rm` stages immediately: commit it together with the related change, not before an unrelated `git commit`.
+- `npm audit` moderate findings come from astro -> svgo -> css-what; `audit fix --force` would downgrade astro to v5.

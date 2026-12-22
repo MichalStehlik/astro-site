@@ -56,10 +56,12 @@ Třídy A–D a postup pro ně jsou v `AGENTS.md`, sekce „Risk class“ a
 src/
 ├── content.config.ts    kolekce obsahu a jejich schémata (Zod)
 ├── content/<kolekce>/   obsah: jeden .md soubor = jeden záznam, id = název souboru
-├── pages/               stránky; cesta souboru = adresa (o-skole.astro → /o-skole/)
+├── content/pages/       obsahové stránky .mdx (D-4); o-skole.mdx → /o-skole/
+├── pages/               stránky; cesta souboru = adresa; [id].astro vykreslí content/pages
 │   └── <kolekce>/       index.astro (výpis) a [id].astro (detail přes getStaticPaths)
 ├── layouts/             kostra stránky (Layout.astro: <head>, hlavička, <main>)
 ├── components/          znovupoužitelné kusy stránky (.astro)
+│   └── content/         značky pro MDX stránky; registrují se v content/index.ts
 ├── styles/global.css    globální proměnné a základní styl
 └── odkaz.ts             odkaz s ohledem na base (odvozený z názvu repozitáře)
 public/                  soubory kopírované beze změny (obrázky, PDF)

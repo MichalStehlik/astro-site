@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import { contentComponents } from '../components/content';
+
+export async function getStaticPaths() {
+  // Top-level names already taken by files in src/pages (e.g. "aktuality"). A page with
+  // the same id would be silently shadowed by the static route, so fail the build instead.
+  const taken = new Set(
+    Object.keys(import.meta.glob('./**/*.astro'))
+      .map((path) => path.split('/')[1].replace(/\.astro$/, ''))
+      .filter((name) => name !== 'index' && !name.startsWith('[')),
+  );
+  const pages = await getCollection('pages', (p) => !p.data.draft);
+  for (const page of pages) {
+    if (taken.has(page.id)) {
+      throw new Error(
+        `Stránka src/content/pages/${page.id}.mdx má stejnou adresu /${page.id}/ jako existující část webu. Přejmenujte soubor.`,
+      );
+    }
+  }
+  return pages.map((page) => ({ params: { id: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+<Layout titulek={page.data.title} description={page.data.description}>
+  <h1>{page.data.title}</h1>
+  <Content components={contentComponents} />
+</Layout>

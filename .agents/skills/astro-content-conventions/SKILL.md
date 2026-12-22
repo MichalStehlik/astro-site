@@ -20,6 +20,8 @@ Rules that the build does not always catch. New identifiers and frontmatter fiel
 - Listing: `src/pages/<collection>/index.astro`; detail: `src/pages/<collection>/[id].astro` with `getStaticPaths` returning `{ params: { id: entry.id }, props: { entry } }` and `const { Content } = await render(entry)`.
 - `entry.id` is the file name without extension; it is the URL. Do not derive URLs from the title.
 - Sort in code (`b.data.datum.getTime() - a.data.datum.getTime()`); `getCollection` order is not guaranteed.
+- Content pages (D-4): collection `pages`, files `src/content/pages/<id>.mdx` (fields `title`, `description?`, `draft`), rendered by `src/pages/[id].astro` at `/<id>/`. An id equal to a top-level name in `src/pages` fails the build. New fields use `draft`, not `koncept`.
+- Tags usable in MDX pages (`<Gallery id="..." />`) are registered in `src/components/content/index.ts` (`contentComponents`), passed as `<Content components={contentComponents} />`; content files import nothing. An unknown tag fails the build.
 
 ## Links and assets
 
