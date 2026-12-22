@@ -15,4 +15,14 @@ const aktuality = defineCollection({
   }),
 });
 
-export const collections = { aktuality };
+// Pages are MDX so that embedded elements (video, gallery...) can be written as tags (D-4).
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/pages' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { aktuality, pages };
