@@ -27,14 +27,8 @@ Hotovo (2026-12-21): AC-13. Ve větvi `task/T-4-zapati-hero`. Menu zůstává v 
 Stav: [x]
 
 ## T-5
-- nazev: mdx a kolekce stranek
-Cíl: Stránka je soubor MDX v `src/content/pages/` s vlastní adresou `/<id>/`; „O škole“ je obsahová stránka na stejné adrese.
-Splňuje: AC-6
-Závisí na: –
-Riziko: C
-Model: silny
-Hotovo, když: Podle D-4: `@astrojs/mdx` v `dependencies` (`npm install @astrojs/mdx`), integrace v `astro.config.mjs`. V `src/content.config.ts` kolekce `pages` (`glob({ pattern: '**/*.mdx', base: './src/content/pages' })`, schéma `title: z.string()`, `description: z.string().optional()`, `draft: z.boolean().default(false)`). `src/pages/[id].astro` vygeneruje stránky bez `draft` a vykreslí `<Content components={contentComponents} />`, kde `contentComponents` je export ze `src/components/content/index.ts` (zatím prázdný objekt; T-6 a T-7 ho plní). Id, které koliduje s pevnou cestou (`aktuality`), shodí build srozumitelnou chybou. `src/pages/o-skole.astro` nahrazen `src/content/pages/o-skole.mdx` se stejným textem; `description` se použije v `<meta name="description">` v `Layout.astro` (nový volitelný prop). Ověřeno: `npm run build`; existuje `dist/o-skole/index.html`; dočasná stránka s `draft: true` v `dist` není; dočasná stránka `aktuality.mdx` shodí build; stránka bez `title` shodí build s názvem souboru (dočasné soubory smazat). `npm run preview` - `/astro-site/o-skole/` z menu funguje. `npm run build` vypíše stejný počet stránek jako před změnou.
-Stav: [~]
+Hotovo (2026-12-22): AC-6, D-4. Ve větvi `task/T-5-mdx-stranky`. Přidána závislost `@astrojs/mdx` 8.2.1 a integrace v `astro.config.mjs`; kolekce `pages` (`src/content/pages/*.mdx`: `title`, `description?`, `draft`) v `src/content.config.ts`; `src/pages/[id].astro` vykreslí stránky bez `draft` s `<Content components={contentComponents} />` (prázdný registr `src/components/content/index.ts`) a při kolizi id s pevnou cestou v `src/pages` ukončí build českou chybou; `Layout.astro` má volitelný `description` → `<meta name="description">`; `o-skole.astro` nahrazen `src/content/pages/o-skole.mdx` (stejná adresa, věta o umístění souboru upravena); `CONVENTIONS.md` a skill doplněny. Ověřeno: `npm run build` 5 stránek včetně `dist/o-skole/index.html`; dočasná stránka s `draft: true` v `dist` není; dočasná `aktuality.mdx` → chyba „Stránka src/content/pages/aktuality.mdx má stejnou adresu /aktuality/…“; stránka bez `title` → `InvalidContentEntryDataError pages → bez-titulku … title: Required`; dočasná komponenta v registru se vykreslila značkou bez importu a neznámá značka `<Neexistuje />` shodí build (ověřuje předpoklad D-4); dočasné soubory smazány; `npm run agent:skills:check` exit 0; `npm run preview`: odkaz z menu `/astro-site/o-skole/` vrací 200, title, meta description, h1 a zápatí v pořádku, stránka bez description meta nemá. Neověřeno: vizuální kontrola v prohlížeči; úprava stránky ve webovém editoru GitHubu. `npm audit` hlásí 5 středně závažných zranitelností přes `astro` → `svgo` → `css-what` (existovaly už před změnou; „oprava“ by snížila Astro na v5). Smazání `o-skole.astro` je omylem v commitu `chore: add mdx integration`, ne ve `feat` commitu.
+Stav: [x]
 
 ## T-6
 - nazev: obrazek, video a soubor ke stazeni ve strance
