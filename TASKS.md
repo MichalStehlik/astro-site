@@ -34,7 +34,7 @@ Závisí na: –
 Riziko: C
 Model: silny
 Hotovo, když: Podle D-4: `@astrojs/mdx` v `dependencies` (`npm install @astrojs/mdx`), integrace v `astro.config.mjs`. V `src/content.config.ts` kolekce `pages` (`glob({ pattern: '**/*.mdx', base: './src/content/pages' })`, schéma `title: z.string()`, `description: z.string().optional()`, `draft: z.boolean().default(false)`). `src/pages/[id].astro` vygeneruje stránky bez `draft` a vykreslí `<Content components={contentComponents} />`, kde `contentComponents` je export ze `src/components/content/index.ts` (zatím prázdný objekt; T-6 a T-7 ho plní). Id, které koliduje s pevnou cestou (`aktuality`), shodí build srozumitelnou chybou. `src/pages/o-skole.astro` nahrazen `src/content/pages/o-skole.mdx` se stejným textem; `description` se použije v `<meta name="description">` v `Layout.astro` (nový volitelný prop). Ověřeno: `npm run build`; existuje `dist/o-skole/index.html`; dočasná stránka s `draft: true` v `dist` není; dočasná stránka `aktuality.mdx` shodí build; stránka bez `title` shodí build s názvem souboru (dočasné soubory smazat). `npm run preview` - `/astro-site/o-skole/` z menu funguje. `npm run build` vypíše stejný počet stránek jako před změnou.
-Stav: [ ]
+Stav: [~]
 
 ## T-6
 - nazev: obrazek, video a soubor ke stazeni ve strance
