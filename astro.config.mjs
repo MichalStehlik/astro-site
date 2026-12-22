@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
 
 // site + base are derived from the repository name (D-7), so a copy created
 // with "Use this template" gets its own GitHub Pages address without edits.
@@ -22,4 +23,5 @@ const base = !repo
 export default defineConfig({
   site,
   base,
+  integrations: [mdx()],
 });
