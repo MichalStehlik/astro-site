@@ -8,11 +8,11 @@ import Hero from '../components/Hero.astro';
 const vse = await getCollection('aktuality', (a) => !a.data.koncept);
 const nejnovejsi = vse
   .sort((a, b) => b.data.datum.getTime() - a.data.datum.getTime())
-  .slice(0, 2);
+  .slice(0, 3);
 ---
 <Layout titulek="Úvod">
-  <Hero slot="hero" subtitle="Ukázkový web akce vytvořený ze šablony." buttonLabel="Aktuality" buttonHref="/aktuality/" />
-  <p>Tento web je vygenerován z textových souborů. Žádná databáze, žádný server.</p>
+  <Hero slot="hero" imageId="hero-festival" subtitle="15.–16. května 2027 v areálu školy (vymyšlená ukázková akce)" buttonLabel="Program" buttonHref="/program/" />
+  <p>Festival techniky 2027 představí školní dílny, žákovské projekty a soutěže v sestavování obvodů. Dva dny plné ukázek, přednášek a dílen jsou určené pro děti, rodiče i zájemce o studium.</p>
 
   <h2>Nejnovější aktuality</h2>
   {nejnovejsi.map((a) => (

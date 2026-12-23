@@ -4,7 +4,10 @@ import { odkaz } from '../odkaz';
 import { site } from '../site.config';
 const polozky = [
   { text: site.eventName, href: odkaz('/') },
+  { text: 'Program', href: odkaz('/program/') },
+  { text: 'Místo konání', href: odkaz('/misto-konani/') },
   { text: 'Aktuality', href: odkaz('/aktuality/') },
+  { text: 'Ukázka prvků', href: odkaz('/ukazka/') },
   { text: 'O škole', href: odkaz('/o-skole/') },
 ];
 ---
@@ -17,7 +20,7 @@ const polozky = [
 <style>
   /* Styl v komponentě platí jen pro ni (Astro přidá unikátní třídy). */
   header { background: var(--barva); padding: 1rem; }
-  nav { max-width: 46rem; margin: 0 auto; display: flex; gap: 1.5rem; }
+  nav { max-width: 46rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
   a { color: white; text-decoration: none; font-weight: 600; }
   a:hover { text-decoration: underline; }
 </style>
