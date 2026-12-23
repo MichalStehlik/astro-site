@@ -46,3 +46,9 @@ Rules:
 - `[id].astro` derives taken top-level names via `import.meta.glob('./**/*.astro')`, so new static routes are protected automatically.
 - `git rm` stages immediately: commit it together with the related change, not before an unrelated `git commit`.
 - `npm audit` moderate findings come from astro -> svgo -> css-what; `audit fix --force` would downgrade astro to v5.
+
+## 2026-12-23 T-6 claude-code
+- `image()` works with the yaml `glob` loader; `src: ./file.jpg` is relative to the yaml.
+- Scratch scripts load sharp via `createRequire('<repo>/package.json')('sharp')` (no install needed).
+- Astro drops whitespace between a closing `</a>` and a following `{expr && <tag>}` on the next line; use `&nbsp;` inside the tag.
+- Headless Edge leaves the `--user-data-dir` locked even after `taskkill /T` of the spawned PID; use a fresh profile dir per run and do not rely on deleting it.
