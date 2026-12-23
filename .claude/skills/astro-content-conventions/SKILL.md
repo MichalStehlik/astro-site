@@ -22,7 +22,7 @@ Rules that the build does not always catch. New identifiers and frontmatter fiel
 - Sort in code (`b.data.datum.getTime() - a.data.datum.getTime()`); `getCollection` order is not guaranteed.
 - Content pages (D-4): collection `pages`, files `src/content/pages/<id>.mdx` (fields `title`, `description?`, `draft`), rendered by `src/pages/[id].astro` at `/<id>/`. An id equal to a top-level name in `src/pages` fails the build. New fields use `draft`, not `koncept`.
 - Tags usable in MDX pages (`<Gallery id="..." />`) are registered in `src/components/content/index.ts` (`contentComponents`), passed as `<Content components={contentComponents} />`; content files import nothing. An unknown tag fails the build.
-- Available tags: `<Figure id="..." />` (collection `images` = `src/content/images/<id>.yaml` with `src`, `alt`, `caption?` plus the image file next to it), `<YouTube id="..." title="..." />`, `<Download file="..." label="..." />` (file in `public/files/`; a missing file fails the build).
+- Available tags: `<Figure id="..." />` (collection `images` = `src/content/images/<id>.yaml` with `src`, `alt`, `caption?` plus the image file next to it), `<YouTube id="..." title="..." />`, `<Download file="..." label="..." />` (file in `public/files/`; a missing file fails the build), `<Gallery id="..." />` (collection `galleries` = `src/content/galleries/<id>.yaml` with `title` and `images` = list of image ids; lightbox PhotoSwipe, D-6, loads only on pages with a gallery).
 
 ## Links and assets
 

@@ -35,14 +35,8 @@ Hotovo (2026-12-23): AC-7 (text, obrázek, video, soubor; galerie je T-7), AC-8,
 Stav: [x]
 
 ## T-7
-- nazev: galerie s lightboxem photoswipe
-Cíl: Do stránky lze vložit galerii, kterou návštěvník prochází v lightboxu PhotoSwipe.
-Splňuje: AC-7, AC-9
-Závisí na: T-6
-Riziko: C
-Model: silny
-Hotovo, když: Podle D-5 a D-6: `photoswipe` v `dependencies`. Kolekce `galleries` (`src/content/galleries/<id>.yaml`, schéma `title: z.string()`, `images: z.array(reference('images')).min(1)`). `src/components/content/Gallery.astro` (prop `id`) vykreslí mřížku náhledů (`<Image>`), každý náhled je odkaz na větší verzi z `getImage()` s `data-pswp-width`/`data-pswp-height`; skript v komponentě inicializuje `PhotoSwipeLightbox` z `photoswipe/lightbox` s `pswpModule: () => import('photoswipe')` a stylem `photoswipe/style.css`; popisek = `caption` nebo `alt`. Zaregistrovaná v `src/components/content/index.ts`, použitá v `src/content/pages/ukazka.mdx` s alespoň 4 vlastními vygenerovanými obrázky. Ověřeno: `npm run build`; neexistující obrázek v galerii shodí build; v `npm run preview` klik na náhled otevře lightbox, šipky/klávesy přepínají, Esc zavře, funguje na šířce 375 px; s vypnutým JavaScriptem náhled otevře velký obrázek; skript PhotoSwipe se nenačítá na stránce bez galerie (např. `/astro-site/aktuality/`, záložka Network). Mimo rozsah: vlastní adresa galerie.
-Stav: [ ]
+Hotovo (2026-12-23): AC-7 (galerie), AC-9, D-5, D-6. Ve větvi `task/T-7-galerie`. Závislost `photoswipe` 5.4.4 (MIT); kolekce `galleries` (`src/content/galleries/<id>.yaml`: `title`, `images` = seznam id obrázků přes `reference('images')`); `src/components/content/Gallery.astro` - mřížka náhledů 480 px (2 sloupce, od 40rem 3), každý náhled odkazuje na verzi 1600 px s `data-pswp-*`, PhotoSwipe lightbox s popiskem (`caption` nebo `alt`), hlavní modul se načítá až po kliknutí; registrace v `index.ts`; 4 vlastní vygenerované obrázky a galerie `ukazka` v `ukazka.mdx`; skill doplněn. Implementoval hlavní agent. Ověřeno: `npm run build` 6 stránek; neexistující obrázek v galerii → „Invalid content reference … references "neexistuje"“ a „Galerie "ukazka" odkazuje na neexistující obrázky: neexistuje“; neexistující galerie → „Galerie "neni" neexistuje…“ (vráceno); `npm run agent:skills:check` exit 0; `npm run preview` + headless Edge přes DevTools na 375 i 1280 px: klik na náhled otevře lightbox („1 / 4“, popisek „Hory…“), šipka vpravo → „2 / 4“, Esc zavře; `photoswipe.esm` se stáhne až po kliknutí; na `/astro-site/aktuality/` žádný požadavek na `_astro` skripty ani styly; s vypnutým JavaScriptem klik otevře velký WebP v nové kartě; na 375 px `scrollWidth` 375; snímky prohlédnuty. Neověřeno: gesta na skutečném telefonu. Poznámka: CSS PhotoSwipe (4,5 kB) se načítá na všech MDX stránkách (registr značek importuje `[id].astro`), JavaScript jen na stránce s galerií. `npm audit` nově hlásí i vysokou zranitelnost `domutils` přes `astro` → `svgo` (nesouvisí s photoswipe, jen build).
+Stav: [x]
 
 ## T-8
 - nazev: vymysleny ukazkovy obsah akce

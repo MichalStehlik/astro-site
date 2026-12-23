@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -36,4 +36,13 @@ const images = defineCollection({
     }),
 });
 
-export const collections = { aktuality, pages, images };
+// A gallery lists image ids; a missing image fails the build (D-5).
+const galleries = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/galleries' }),
+  schema: z.object({
+    title: z.string(),
+    images: z.array(reference('images')).min(1),
+  }),
+});
+
+export const collections = { aktuality, pages, images, galleries };

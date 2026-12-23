@@ -52,3 +52,9 @@ Rules:
 - Scratch scripts load sharp via `createRequire('<repo>/package.json')('sharp')` (no install needed).
 - Astro drops whitespace between a closing `</a>` and a following `{expr && <tag>}` on the next line; use `&nbsp;` inside the tag.
 - Headless Edge leaves the `--user-data-dir` locked even after `taskkill /T` of the spawned PID; use a fresh profile dir per run and do not rely on deleting it.
+
+## 2026-12-23 T-7 claude-code
+- `reference()` to a missing entry already fails content sync ("Invalid content reference"); `getEntries` then returns undefined for it.
+- CSS of every component in `contentComponents` is linked on every MDX page via `[id].astro`; component `<script>` is only on pages that render the component.
+- `getImage({ src, width })` gives `src` and `attributes.width/height` for PhotoSwipe `data-pswp-*`.
+- CDP checks: `Input.dispatchMouseEvent` on the thumb, `Input.dispatchKeyEvent` ArrowRight/Escape, `.pswp--open` and `.pswp__counter` show the state; `Emulation.setScriptExecutionDisabled` for the no-JS path.
