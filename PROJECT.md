@@ -8,8 +8,8 @@ sem.
 
 ## Fáze
 
-- Fáze: `realizace`
-- Od: 2026-12-21
+- Fáze: `akceptace`
+- Od: 2026-12-23 (úkoly T-2 až T-9 přírůstku 1 jsou ověřené a sloučené do `main`)
 
 Fáze jsou navigace, ne oprávnění ani důkaz splnění:
 
@@ -24,7 +24,7 @@ Fáze jsou navigace, ne oprávnění ani důkaz splnění:
 
 ## Aktivní přírůstek
 
-Přírůstek 1 - šablona webu akce: AC-6 až AC-15 (rozsah schválen v [D-3](DECISIONS.md#d-3)). Technická rozhodnutí D-4 až D-7, úkoly T-2 až T-9.
+Přírůstek 1 - šablona webu akce: AC-6 až AC-15 (rozsah schválen v [D-3](DECISIONS.md#d-3)). Technická rozhodnutí D-4 až D-7, úkoly T-2 až T-9. Přijat s výhradou v [D-8](DECISIONS.md#d-8) (2026-12-23): AC-11 zůstává otevřené do ověření nasazení skutečného repozitáře ze šablony. Další krok (nový přírůstek přes `/discover-project`, pauza, uzavření) volí člověk.
 
 ## Otevřené otázky
 

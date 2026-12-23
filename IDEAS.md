@@ -34,3 +34,9 @@ neodvozují.
 - Navrh: `npm audit` (2026-12-23) hlásí 4 středně závažné (`css-what`, `css-select`, `svgo`) a 2 vysoké (`domutils`) zranitelnosti přes `astro` → `svgo`; používají se jen při buildu, ne ve webu v prohlížeči. `npm audit fix --force` by Astro snížil na v5, proto ne. Sledovat nové verze Astra a aktualizovat, až budou závislosti opravené (aktualizace = vlastní úkol).
 - Stav: nový
 - Vazby: [T-5](TASKS.md#t-5), [T-7](TASKS.md#t-7)
+
+## IDEA-006
+- Nazev: `LOGS.md` nezapisuje všechny přechody stavů úkolů
+- Navrh: Hook se `scripts/log-task-status.mjs` zapsal přechody jen do T-2 done (2026-12-21 22:00); přechody T-3 až T-9 v `TASKS.md` (stav `[~]`, `[x]`) v `LOGS.md` chybí. Při akceptaci T-1 (2026-12-23, úprava `TASKS.md` nástrojem Edit) hook řádek zapsal, takže nejde o úplné selhání. Zjistit příčinu (zda se hook spouští při každé úpravě `TASKS.md`, zda skript rozpozná všechny změny stavu), opravit a přidat test. Skript pochází z `core-app`, chyba se ho nejspíš týká také - nahlásit tam ručně.
+- Stav: nový
+- Vazby: [T-1](TASKS.md#t-1), AC-5

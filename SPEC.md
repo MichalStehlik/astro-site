@@ -97,16 +97,16 @@ Agentní infrastruktura (T-1):
 
 Šablona webu akce (z discovery 2026-12-21, rozsah přírůstku 1 schválen v D-3):
 
-- [ ] AC-6: Stránka je soubor Markdownu v repozitáři, má vlastní adresu a kolega ji vytvoří i upraví ve webovém editoru GitHubu; soubor, který neodpovídá schématu, shodí build.
-- [ ] AC-7: Do stránky lze vložit text, video z YouTube, obrázek, galerii a odkaz na stažení souboru.
-- [ ] AC-8: Obrázek je samostatný typ obsahu, který lze použít ve stránce.
-- [ ] AC-9: Galerie je sada obrázků; návštěvník ji prochází jako v lightboxu, který zajišťuje hotové řešení (ne vlastní implementace).
-- [ ] AC-10: Aktuality zůstávají jako novinky k akci (výpis a detail; `koncept: true` se nezveřejní).
+- [x] AC-6: Stránka je soubor Markdownu v repozitáři, má vlastní adresu a kolega ji vytvoří i upraví ve webovém editoru GitHubu; soubor, který neodpovídá schématu, shodí build.
+- [x] AC-7: Do stránky lze vložit text, video z YouTube, obrázek, galerii a odkaz na stažení souboru.
+- [x] AC-8: Obrázek je samostatný typ obsahu, který lze použít ve stránce.
+- [x] AC-9: Galerie je sada obrázků; návštěvník ji prochází jako v lightboxu, který zajišťuje hotové řešení (ne vlastní implementace).
+- [x] AC-10: Aktuality zůstávají jako novinky k akci (výpis a detail; `koncept: true` se nezveřejní).
 - [ ] AC-11: Repozitář založený tlačítkem „Use this template“ se po nasazení na GitHub Pages zobrazí s funkčními interními odkazy bez úpravy kódu nebo konfigurace.
-- [ ] AC-12: Název akce se mění v jednom konfiguračním souboru a změna se projeví na celém webu.
-- [ ] AC-13: Horní menu, zápatí a hero jsou samostatné zdrojové soubory, které kolega se znalostí HTML upraví bez zásahu jinam.
-- [ ] AC-14: Šablona obsahuje vymyšlený ukázkový obsah, který předvede každý typ obsahu a každý prvek stránky z AC-7.
-- [ ] AC-15: `README.md` popisuje kolegovi postup od „Use this template“ přes zapnutí GitHub Pages po úpravu obsahu, názvu akce a rozvržení. (návrh agenta, schváleno v D-3)
+- [x] AC-12: Název akce se mění v jednom konfiguračním souboru a změna se projeví na celém webu.
+- [x] AC-13: Horní menu, zápatí a hero jsou samostatné zdrojové soubory, které kolega se znalostí HTML upraví bez zásahu jinam.
+- [x] AC-14: Šablona obsahuje vymyšlený ukázkový obsah, který předvede každý typ obsahu a každý prvek stránky z AC-7.
+- [x] AC-15: `README.md` popisuje kolegovi postup od „Use this template“ přes zapnutí GitHub Pages po úpravu obsahu, názvu akce a rozvržení. (návrh agenta, schváleno v D-3)
 
 ## 6. Mimo rozsah
 

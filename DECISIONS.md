@@ -21,6 +21,7 @@ Jednotlivý záznam vypíše `node scripts/records.mjs show D-1`.
 | D-5 | Obrázek a galerie jako datové kolekce | 2026-12-21 |
 | D-6 | Lightbox galerie: PhotoSwipe | 2026-12-21 |
 | D-7 | Adresa webu odvozená z názvu repozitáře | 2026-12-21 |
+| D-8 | Akceptace přírůstku 1: šablona webu akce | 2026-12-23 |
 <!-- records:index:end -->
 
 ## D-1 Agentní infrastruktura převzatá z core-app (2026-12-21)
@@ -217,3 +218,27 @@ Schválení:
 - Revize: DECISIONS.md ve znění k 2026-12-21
 - Schválil: Michal Stehlík
 - Datum: 2026-12-21
+
+## D-8 Akceptace přírůstku 1: šablona webu akce (2026-12-23)
+
+Kontext: Úkoly T-2 až T-9 přírůstku 1 (rozsah D-3) jsou ověřené
+a sloučené do `main`. Kritérium AC-11 je ověřené jen místně (build
+s nasimulovaným `GITHUB_REPOSITORY`); skutečné nasazení repozitáře
+založeného tlačítkem „Use this template“ na GitHub Pages neproběhlo.
+
+Rozhodnutí: Přírůstek 1 je přijat s výhradou. Splněna jsou kritéria AC-6,
+AC-7, AC-8, AC-9, AC-10, AC-12, AC-13, AC-14 a AC-15. AC-11 zůstává
+otevřené, dokud člověk neověří nasazení skutečného repozitáře ze šablony.
+
+Důsledky: Známé nedostatky zůstávají (nebrání použití): CSS PhotoSwipe na
+všech MDX stránkách, obrázek hero 1600 px i na mobilu, `.txt` bez
+`charset`, odsazení hero a menu o 1rem, zranitelnosti přes Astro
+(IDEA-005). Kroky člověka: označit repozitář jako Template repository
+(třída D), ověřit AC-11. Neověřeno: skutečný mobil, webový editor GitHubu,
+srozumitelnost README pro kolegy.
+
+Schválení:
+- Rozsah: přírůstek 1 (T-2 až T-9); přijato AC-6, AC-7, AC-8, AC-9, AC-10, AC-12, AC-13, AC-14, AC-15; AC-11 otevřené (výhrada)
+- Revize: eafb1b9
+- Schválil: Michal Stehlík
+- Datum: 2026-12-23
