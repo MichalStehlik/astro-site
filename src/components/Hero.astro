@@ -1,5 +1,7 @@
 ---
-// Hero (úvodní banner): podtitulek a tlačítko se nastavují na stránce, vzhled upravíš v HTML a stylu zde.
+// Hero (úvodní banner): podtitulek, tlačítko a volitelný obrázek na pozadí (imageId z kolekce images) se nastavují na stránce, vzhled upravíš v HTML a stylu zde.
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import { odkaz } from '../odkaz';
 import { site } from '../site.config';
 
@@ -7,10 +9,21 @@ interface Props {
   subtitle?: string;
   buttonLabel?: string;
   buttonHref?: string;
+  imageId?: string;
 }
-const { subtitle, buttonLabel, buttonHref } = Astro.props;
+const { subtitle, buttonLabel, buttonHref, imageId } = Astro.props;
+const obrazek = imageId ? await getEntry('images', imageId) : undefined;
+if (imageId && !obrazek) {
+  throw new Error(`Obrázek "${imageId}" neexistuje: chybí src/content/images/${imageId}.yaml`);
+}
 ---
 <section class="hero">
+  {obrazek && (
+    <>
+      <Image class="hero-obrazek" src={obrazek.data.src} alt={obrazek.data.alt} width={1600} loading="eager" />
+      <div class="hero-zastineni"></div>
+    </>
+  )}
   <div class="hero-inner">
     <h1>{site.eventName}</h1>
     {subtitle && <p class="subtitle">{subtitle}</p>}
@@ -19,8 +32,10 @@ const { subtitle, buttonLabel, buttonHref } = Astro.props;
 </section>
 
 <style>
-  .hero { background: var(--hero-pozadi); color: white; padding: 4rem 1rem; width: 100%; }
-  .hero-inner { max-width: 46rem; margin: 0 auto; }
+  .hero { position: relative; background: var(--hero-pozadi); color: white; padding: 4rem 1rem; width: 100%; overflow: hidden; }
+  .hero-obrazek { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-zastineni { position: absolute; inset: 0; background: rgba(0, 0, 0, .55); }
+  .hero-inner { position: relative; max-width: 46rem; margin: 0 auto; }
   h1 { margin: 0 0 .5rem; overflow-wrap: anywhere; }
   .subtitle { margin: 0 0 1.5rem; font-size: 1.15rem; }
   .button { display: inline-block; background: white; color: var(--barva); padding: .6rem 1.2rem; border-radius: .3rem; font-weight: 600; text-decoration: none; }

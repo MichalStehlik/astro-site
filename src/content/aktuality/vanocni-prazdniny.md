@@ -1,6 +1,6 @@
 ---
-nadpis: Vánoční prázdniny
+nadpis: Přes vánoční prázdniny připravujeme festival
 datum: 2026-12-15
-perex: Informace o provozu školy během vánočních prázdnin.
+perex: Organizační tým využije vánoční prázdniny k posledním přípravám Festivalu techniky 2027.
 ---
-Vyučování bude přerušeno od **23. prosince**. Výuka začne opět v novém roce.
+Od **23. prosince** bude vyučování přerušeno, ale příprava festivalu poběží dál. Program najdete na stránce Program a nové informace přibudou v aktualitách.

@@ -1,11 +1,11 @@
 ---
-nadpis: Den otevřených dveří
+nadpis: Den otevřených dveří bude součástí festivalu
 datum: 2026-12-03
-perex: Přijďte se podívat do učeben a dílen a vyzkoušet si, co se u nás učí.
+perex: Festival techniky 2027 zahrne i den otevřených dveří, při kterém si můžete prohlédnout dílny a učebny.
 ---
-Škola otevře své dveře všem zájemcům o studium.
+Součástí vymyšleného festivalu bude také den otevřených dveří pro zájemce o studium.
 
-## Program
+## Co vás čeká
 
 - prohlídka odborných učeben,
 - ukázky studentských projektů,

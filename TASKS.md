@@ -39,14 +39,8 @@ Hotovo (2026-12-23): AC-7 (galerie), AC-9, D-5, D-6. Ve větvi `task/T-7-galerie
 Stav: [x]
 
 ## T-8
-- nazev: vymysleny ukazkovy obsah akce
-Cíl: Šablona obsahuje vymyšlený obsah akce, který předvede každý typ obsahu (stránka, obrázek, galerie, aktualita) a každý prvek stránky.
-Splňuje: AC-14, AC-10
-Závisí na: T-4, T-7
-Riziko: B
-Model: stredni
-Hotovo, když: `site.eventName` je zjevně vymyšlená akce; úvod = `Hero` (s obrázkem z kolekce `images`) + krátký úvodní text + 3 nejnovější aktuality; alespoň dvě obsahové stránky k akci (např. program, místo konání) v menu `Hlavicka.astro`; `ukazka.mdx` obsahuje text, YouTube, obrázek, galerii a soubor ke stažení. Aktuality jsou novinky k akci: text existujících souborů v `src/content/aktuality/` lze přepsat, ale soubory se nepřejmenovávají ani nemažou (změna adresy C, mazání D); koncept `pripravovana-akce.md` zůstává konceptem. Obrázky jen vlastní vygenerované, žádné fotografie osob, jména ani kontakty skutečných lidí. Ověřeno: `npm run build`; v `npm run preview` projít úvod, všechny položky menu, výpis a detail aktuality, `/astro-site/ukazka/` (lightbox), koncept není v `dist` (`grep -r "Připravovaná akce" dist` nic). Mimo rozsah: README (T-9).
-Stav: [ ]
+Hotovo (2026-12-23): AC-14, AC-10. Ve větvi `task/T-8-ukazkovy-obsah`. Vymyšlená akce „Festival techniky 2027“ (`site.config.ts`); `Hero.astro` má volitelný obrázek na pozadí (`imageId` z kolekce `images`, tmavý překryv, chybějící id = chyba buildu) a úvod ho používá s vygenerovaným `hero-festival.jpg`; úvod: hero, krátký úvod a 3 nejnovější aktuality; nové stránky `program.mdx` (se souborem ke stažení) a `misto-konani.mdx` (s obrázkem); `ukazka.mdx` dál ukazuje text, obrázek, video, galerii a soubor; menu v `Hlavicka.astro` má 6 položek a zalamuje se; aktuality přepsány na novinky festivalu bez přejmenování, nová `zahajeni-registrace.md`, koncept zůstává konceptem; `program-akce.txt` odpovídá programu. Bez skutečných jmen, kontaktů a adres. Implementoval `task-executor` (sonnet), diff a obsah zkontroloval hlavní agent. Ověřeno: `npm run build` 9 stránek; koncept v `dist` není; na úvodu 3 `<article>`; žádný `href`/`src` mimo `/astro-site/`; starý název „Ukázková akce/škola“ nikde; `npm run preview` + procházení všech interních odkazů od úvodu: 9 stránek, všechny 200; headless Edge na 375 a 1280 px: úvod, program, místo konání a aktuality bez vodorovného přetečení (`scrollWidth` 375 / ≤ 1280), obrázek hero načtený; snímky úvodu prohlédnuty. Neověřeno: skutečný mobil; hero načítá obrázek 1600 px i na mobilu (bez `srcset`); obsahová kvalita textů čeká na posouzení člověkem.
+Stav: [x]
 
 ## T-9
 - nazev: navod pro kolegu v readme
