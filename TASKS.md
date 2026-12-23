@@ -43,11 +43,5 @@ Hotovo (2026-12-23): AC-14, AC-10. Ve větvi `task/T-8-ukazkovy-obsah`. Vymyšle
 Stav: [x]
 
 ## T-9
-- nazev: navod pro kolegu v readme
-Cíl: `README.md` provede kolegu od „Use this template“ přes zapnutí GitHub Pages po úpravy obsahu, názvu akce a rozvržení ve webovém editoru GitHubu.
-Splňuje: AC-15
-Závisí na: T-2, T-3, T-4, T-5, T-6, T-7, T-8
-Riziko: B
-Model: stredni
-Hotovo, když: `README.md` česky popisuje: založení repozitáře „Use this template“; Settings → Pages → Source „GitHub Actions“; adresu webu (odvozenou z názvu repozitáře, D-7); změnu `eventName` v `src/site.config.ts`; přidání stránky (`src/content/pages/<id>.mdx`, pole frontmatteru, všechny značky `<Figure>`, `<YouTube>`, `<Gallery>`, `<Download>` s příkladem); přidání obrázku (soubor + `<id>.yaml`), galerie a aktuality; koncept (`draft`, `koncept`); kde upravit menu, zápatí a hero; co dělat, když build selže (záložka Actions). Každá cesta a název pole v README existuje v kódu (ověřit proti `src/content.config.ts` a `src/components/`). Na konci poznámka pro správce, že repozitář musí být na GitHubu označen jako šablona (krok dělá člověk, třída D). Ověřeno: `npm run build`; ruční průchod příkladem „přidat stránku“ podle README v pracovní kopii (dočasný soubor pak smazat). Mimo rozsah: dokumentace agentní infrastruktury.
-Stav: [ ]
+Hotovo (2026-12-23): AC-15. Ve větvi `task/T-9-readme`. Nový `README.md` (česky, pro kolegu bez znalosti Gitu): Use this template, Settings → Pages → Source „GitHub Actions“, adresa odvozená z názvu repozitáře, úpravy ve webovém editoru GitHubu, název akce (`src/site.config.ts`), stránka (`.mdx`, `title`/`description`/`draft`, značky `<Figure>`, `<YouTube>`, `<Gallery>`, `<Download>`, úskalí MDX), obrázek (soubor + yaml), galerie, aktualita (`nadpis`, `datum`, `perex`, `koncept`), menu/zápatí/hero/barvy, postup při chybě buildu v Actions, poznámka pro správce (Template repository = krok člověka). Zároveň zapsán IDEA-005 (zranitelnosti přes Astro). Napsal `task-executor` (sonnet), hlavní agent opravil dvě nepřesnosti (příklad stránky je zkrácená verze, ne shodná; název úlohy `build`). Ověřeno: každá cesta `src/…`/`public/…` v README existuje (kromě záměrného příkladu názvu `program-sobota.mdx`); příklad stránky zkopírovaný z README se sestavil (10 stránek) se dvěma `<figure>`, iframe YouTube, galerií a odkazem ke stažení, řádek menu podle README přidal odkaz do hlavičky; bez `title` build hlásí `pages → zkouska-readme … title: Required`, jak README slibuje; vše vráceno, `npm run build` 9 stránek. Neověřeno: postup na GitHubu (Use this template, zapnutí Pages, webový editor) - dělá člověk; srozumitelnost pro kolegy posoudí člověk.
+Stav: [x]

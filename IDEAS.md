@@ -28,3 +28,9 @@ neodvozují.
 - Navrh: Podle D-2 přejmenovat české identifikátory a pole frontmatteru (`odkaz`, `nadpis`, `datum`, `perex`, `koncept`, kolekce `aktuality` a jejich adresy?) na anglické najednou v jednom úkolu. Přejmenování polí schématu je třída C; zda se mění i adresy (`/aktuality/`), rozhodne člověk.
 - Stav: nový
 - Vazby: [D-2](DECISIONS.md#d-2)
+
+## IDEA-005
+- Nazev: Zranitelnosti závislostí Astra hlášené `npm audit`
+- Navrh: `npm audit` (2026-12-23) hlásí 4 středně závažné (`css-what`, `css-select`, `svgo`) a 2 vysoké (`domutils`) zranitelnosti přes `astro` → `svgo`; používají se jen při buildu, ne ve webu v prohlížeči. `npm audit fix --force` by Astro snížil na v5, proto ne. Sledovat nové verze Astra a aktualizovat, až budou závislosti opravené (aktualizace = vlastní úkol).
+- Stav: nový
+- Vazby: [T-5](TASKS.md#t-5), [T-7](TASKS.md#t-7)
