@@ -50,4 +50,4 @@ Závisí na: T-2, T-3, T-4, T-5, T-6, T-7, T-8
 Riziko: B
 Model: stredni
 Hotovo, když: `README.md` česky popisuje: založení repozitáře „Use this template“; Settings → Pages → Source „GitHub Actions“; adresu webu (odvozenou z názvu repozitáře, D-7); změnu `eventName` v `src/site.config.ts`; přidání stránky (`src/content/pages/<id>.mdx`, pole frontmatteru, všechny značky `<Figure>`, `<YouTube>`, `<Gallery>`, `<Download>` s příkladem); přidání obrázku (soubor + `<id>.yaml`), galerie a aktuality; koncept (`draft`, `koncept`); kde upravit menu, zápatí a hero; co dělat, když build selže (záložka Actions). Každá cesta a název pole v README existuje v kódu (ověřit proti `src/content.config.ts` a `src/components/`). Na konci poznámka pro správce, že repozitář musí být na GitHubu označen jako šablona (krok dělá člověk, třída D). Ověřeno: `npm run build`; ruční průchod příkladem „přidat stránku“ podle README v pracovní kopii (dočasný soubor pak smazat). Mimo rozsah: dokumentace agentní infrastruktury.
-Stav: [ ]
+Stav: [~]
