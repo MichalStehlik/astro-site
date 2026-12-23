@@ -25,4 +25,15 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { aktuality, pages };
+// Images are a separate content type (yaml + image file next to it) so pages reference them by id (D-5).
+const images = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/images' }),
+  schema: ({ image }) =>
+    z.object({
+      src: image(),
+      alt: z.string().min(1),
+      caption: z.string().optional(),
+    }),
+});
+
+export const collections = { aktuality, pages, images };
