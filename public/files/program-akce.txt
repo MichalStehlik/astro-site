@@ -1,8 +1,17 @@
-Program akce: Den otevřených dveří (vymyšlená ukázka)
+Program akce: Festival techniky 2027 (vymyšlená ukázka)
 
-9:00  Zahájení a uvítání návštěvníků
-9:30  Prohlídka dílen a laboratoří
-11:00 Ukázky projektů žáků
+Pátek 15. května 2027
+9:00  Slavnostní zahájení festivalu
+10:00 Prohlídka dílen a laboratoří
+11:30 Ukázky robotů a modelů
+13:00 Přestávka na občerstvení
+14:00 Soutěž týmů v sestavování obvodů
+16:30 Konec prvního dne
+
+Sobota 16. května 2027
+9:00  Otevření výstavy projektů
+10:30 Přednáška o technice budoucnosti
 12:00 Přestávka na občerstvení
-13:00 Beseda o studiu
-14:30 Závěr akce
+13:00 Dílny pro děti a rodiny
+15:00 Vyhlášení výsledků soutěže
+16:00 Závěr festivalu
