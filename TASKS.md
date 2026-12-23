@@ -42,7 +42,7 @@ Závisí na: T-6
 Riziko: C
 Model: silny
 Hotovo, když: Podle D-5 a D-6: `photoswipe` v `dependencies`. Kolekce `galleries` (`src/content/galleries/<id>.yaml`, schéma `title: z.string()`, `images: z.array(reference('images')).min(1)`). `src/components/content/Gallery.astro` (prop `id`) vykreslí mřížku náhledů (`<Image>`), každý náhled je odkaz na větší verzi z `getImage()` s `data-pswp-width`/`data-pswp-height`; skript v komponentě inicializuje `PhotoSwipeLightbox` z `photoswipe/lightbox` s `pswpModule: () => import('photoswipe')` a stylem `photoswipe/style.css`; popisek = `caption` nebo `alt`. Zaregistrovaná v `src/components/content/index.ts`, použitá v `src/content/pages/ukazka.mdx` s alespoň 4 vlastními vygenerovanými obrázky. Ověřeno: `npm run build`; neexistující obrázek v galerii shodí build; v `npm run preview` klik na náhled otevře lightbox, šipky/klávesy přepínají, Esc zavře, funguje na šířce 375 px; s vypnutým JavaScriptem náhled otevře velký obrázek; skript PhotoSwipe se nenačítá na stránce bez galerie (např. `/astro-site/aktuality/`, záložka Network). Mimo rozsah: vlastní adresa galerie.
-Stav: [ ]
+Stav: [~]
 
 ## T-8
 - nazev: vymysleny ukazkovy obsah akce
