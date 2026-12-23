@@ -38,7 +38,7 @@ Závisí na: T-5
 Riziko: B
 Model: stredni
 Hotovo, když: Podle D-5: kolekce `images` v `src/content.config.ts` (`glob({ pattern: '**/*.yaml', base: './src/content/images' })`, schéma `({ image }) => z.object({ src: image(), alt: z.string().min(1), caption: z.string().optional() })`); obrázek leží vedle svého `<id>.yaml`. Komponenty v `src/components/content/`: `Figure.astro` (prop `id`; `getEntry('images', id)`, neexistující id = chyba buildu; `<figure>` s `<Image>` z `astro:assets` a `<figcaption>`), `YouTube.astro` (props `id` a `title`; `<iframe>` na `https://www.youtube-nocookie.com/embed/<id>`, `loading="lazy"`, poměr 16:9, bez JavaScriptu), `Download.astro` (props `file` a `label`; soubor v `public/files/`, odkaz `odkaz('/files/<file>')` s atributem `download`; neexistující soubor = chyba buildu). Všechny tři zaregistrované v `src/components/content/index.ts`. Ukázková stránka `src/content/pages/ukazka.mdx` použije každý prvek; obrázek vlastní vygenerovaný (např. skriptem se `sharp` ve scratchpadu), soubor ke stažení vlastní malý soubor - žádný cizí ani osobní obsah. Ověřeno: `npm run build`; prázdné `alt`, neexistující id obrázku a neexistující soubor každé shodí build (zkusit a vrátit); v `npm run preview` na `/astro-site/ukazka/` se obrázek zobrazí zmenšený, video se přehraje, soubor se stáhne. Mimo rozsah: galerie (T-7).
-Stav: [ ]
+Stav: [~]
 
 ## T-7
 - nazev: galerie s lightboxem photoswipe
