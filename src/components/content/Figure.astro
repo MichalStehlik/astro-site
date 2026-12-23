@@ -1,0 +1,33 @@
+---
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const entry = await getEntry('images', id);
+if (!entry) {
+  throw new Error(`Obrázek "${id}" neexistuje: chybí src/content/images/${id}.yaml`);
+}
+---
+
+<figure>
+  <Image src={entry.data.src} alt={entry.data.alt} width={800} />
+  {entry.data.caption && <figcaption>{entry.data.caption}</figcaption>}
+</figure>
+
+<style>
+  figure {
+    margin: 1.5rem 0;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  figcaption {
+    font-size: 0.9em;
+    opacity: 0.8;
+  }
+</style>

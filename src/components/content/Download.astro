@@ -1,0 +1,21 @@
+---
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { odkaz } from '../../odkaz';
+
+interface Props {
+  file: string;
+  label: string;
+}
+
+const { file, label } = Astro.props;
+if (!existsSync(path.join(process.cwd(), 'public', 'files', file))) {
+  throw new Error(`Soubor ke stažení "${file}" neexistuje v public/files/`);
+}
+const extension = path.extname(file).slice(1).toUpperCase();
+---
+
+<p class="download">
+  <a href={odkaz(`/files/${file}`)} download><span aria-hidden="true">↓</span> {label}</a>
+  {extension && <small>&nbsp;({extension})</small>}
+</p>
