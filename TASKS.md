@@ -46,7 +46,7 @@ Závisí na: T-4, T-7
 Riziko: B
 Model: stredni
 Hotovo, když: `site.eventName` je zjevně vymyšlená akce; úvod = `Hero` (s obrázkem z kolekce `images`) + krátký úvodní text + 3 nejnovější aktuality; alespoň dvě obsahové stránky k akci (např. program, místo konání) v menu `Hlavicka.astro`; `ukazka.mdx` obsahuje text, YouTube, obrázek, galerii a soubor ke stažení. Aktuality jsou novinky k akci: text existujících souborů v `src/content/aktuality/` lze přepsat, ale soubory se nepřejmenovávají ani nemažou (změna adresy C, mazání D); koncept `pripravovana-akce.md` zůstává konceptem. Obrázky jen vlastní vygenerované, žádné fotografie osob, jména ani kontakty skutečných lidí. Ověřeno: `npm run build`; v `npm run preview` projít úvod, všechny položky menu, výpis a detail aktuality, `/astro-site/ukazka/` (lightbox), koncept není v `dist` (`grep -r "Připravovaná akce" dist` nic). Mimo rozsah: README (T-9).
-Stav: [ ]
+Stav: [~]
 
 ## T-9
 - nazev: navod pro kolegu v readme
