@@ -58,3 +58,8 @@ Rules:
 - CSS of every component in `contentComponents` is linked on every MDX page via `[id].astro`; component `<script>` is only on pages that render the component.
 - `getImage({ src, width })` gives `src` and `attributes.width/height` for PhotoSwipe `data-pswp-*`.
 - CDP checks: `Input.dispatchMouseEvent` on the thumb, `Input.dispatchKeyEvent` ArrowRight/Escape, `.pswp--open` and `.pswp__counter` show the state; `Emulation.setScriptExecutionDisabled` for the no-JS path.
+
+## 2026-12-23 T-8 claude-code
+- Built HTML is minified to one line: count elements with `grep -o ... | wc -l`, not `grep -c`.
+- Demo event is "Festival techniky 2027"; news files keep their original names (renaming = URL change, class C).
+- A small CDP crawler from `/astro-site/` (fetch + `href="/astro-site/..."` regex) is a quick way to prove every internal link returns 200.
